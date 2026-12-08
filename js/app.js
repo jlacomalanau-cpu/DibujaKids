@@ -1,5 +1,5 @@
 // Perfiles, menús, galería, zona de adultos y tiempo de uso.
-import { data, save, session, newProfile, skill, gallery, say, el, btn, holdButton, modal, closeModal } from './core.js';
+import { data, save, session, newProfile, skill, gallery, say, el, btn, holdButton, modal, closeModal, adultGate } from './core.js';
 import { screen, setHome } from './nav.js';
 import { drawScreen } from './draw.js';
 import { colorMenu, copyScreen } from './color.js';
@@ -93,27 +93,6 @@ function viewArt(art, url) {
             holdButton('Borrar (mantener)', 1200, async () => { await gallery.remove(art.id); closeModal(); galleryScreen(); }, { className: 'txt' }),
             btn('Cerrar', closeModal, { className: 'txt' })));
       }), { ariaLabel: 'opciones de adultos' })),
-  );
-}
-
-// Una multiplicación que un niño pequeño no resuelve.
-function adultGate(then) {
-  const a = 3 + Math.floor(Math.random() * 7);
-  const b = 4 + Math.floor(Math.random() * 6);
-  let typed = '';
-  const shown = el('h2', {}, '…');
-  const press = (d) => {
-    typed += d;
-    shown.textContent = typed;
-    if (typed.length < String(a * b).length) return;
-    if (Number(typed) === a * b) { closeModal(); then(); } else { typed = ''; shown.textContent = 'Prueba otra vez'; }
-  };
-  modal(
-    el('h2', {}, 'Solo para adultos'),
-    el('div', {}, `¿Cuánto es ${a} × ${b}?`),
-    shown,
-    el('div', { className: 'row', style: 'max-width:380px' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => btn(String(d), () => press(d)))),
-    btn('Cancelar', closeModal, { className: 'txt' }),
   );
 }
 

@@ -1,7 +1,7 @@
 // Funciona sin conexión (requiere HTTPS o localhost). Red primero para recibir cambios.
-const CACHE = 'dibujakids-v1';
+const CACHE = 'dibujakids-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon.png',
-  ...['app', 'core', 'nav', 'canvas', 'draw', 'color', 'trace', 'pictures'].map((f) => `js/${f}.js`)];
+  ...['app', 'core', 'nav', 'canvas', 'draw', 'color', 'trace', 'pictures', 'imports'].map((f) => `js/${f}.js`)];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))));
 self.addEventListener('fetch', (e) => {

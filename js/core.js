@@ -56,9 +56,10 @@ async function tx(mode, fn) {
   });
 }
 export const gallery = {
-  async add(canvas) {
+  add: (canvas) => gallery.put(session.profile.id, canvas),
+  async put(owner, canvas) {
     const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/png'));
-    await tx('readwrite', (s) => s.put({ id: Date.now(), owner: session.profile.id, blob }));
+    await tx('readwrite', (s) => s.put({ id: Date.now(), owner, blob }));
   },
   async list(owner) {
     const all = await tx('readonly', (s) => s.getAll());
@@ -154,4 +155,25 @@ export function holdButton(label, ms, action, props = {}) {
   });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stop);
   return b;
+}
+
+// Una multiplicación que un niño pequeño no resuelve.
+export function adultGate(then) {
+  const a = 3 + Math.floor(Math.random() * 7);
+  const b = 4 + Math.floor(Math.random() * 6);
+  let typed = '';
+  const shown = el('h2', {}, '…');
+  const press = (d) => {
+    typed += d;
+    shown.textContent = typed;
+    if (typed.length < String(a * b).length) return;
+    if (Number(typed) === a * b) { closeModal(); then(); } else { typed = ''; shown.textContent = 'Prueba otra vez'; }
+  };
+  modal(
+    el('h2', {}, 'Solo para adultos'),
+    el('div', {}, `¿Cuánto es ${a} × ${b}?`),
+    shown,
+    el('div', { className: 'row', style: 'max-width:380px' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => btn(String(d), () => press(d)))),
+    btn('Cancelar', closeModal, { className: 'txt' }),
+  );
 }

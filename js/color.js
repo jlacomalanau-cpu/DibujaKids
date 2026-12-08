@@ -4,6 +4,7 @@ import { W, H, createSheet, onStroke, line, layer } from './canvas.js';
 import { screen, go } from './nav.js';
 import { PICTURES, CATEGORIES } from './pictures.js';
 import { COLORS, palette } from './draw.js';
+import { importsMenu } from './imports.js';
 
 const probe = layer().getContext('2d');
 const paths = (pic) => pic.regions.map((d) => new Path2D(d));
@@ -50,7 +51,9 @@ export function colorMenu() {
       CATEGORIES.map(([id, icon, label]) => btn(
         el('div', {}, el('div', { className: 'ico' }, icon), el('div', { className: 'lbl' }, label)),
         () => { say(label); categoryMenu(id, label); },
-        { className: 'card' }))),
+        { className: 'card' })),
+      btn(el('div', {}, el('div', { className: 'ico' }, '📷'), el('div', { className: 'lbl' }, 'Mis imágenes')),
+        () => { say('Mis imágenes'); importsMenu(colorMenu); }, { className: 'card' })),
   ]);
   say('¿Qué quieres colorear?');
 }
